@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Cubixia</string>
+    <string name="settings_title">SETTINGS</string>
+    <string name="settings_subtitle">Audio &amp; Gameplay Preferences</string>
+    <string name="settings_music_label">Background Music</string>
+    <string name="settings_music_desc">Ambient puzzle soundtrack</string>
+    <string name="settings_sfx_label">Sound Effects</string>
+    <string name="settings_sfx_desc">Placements, clears &amp; combos</string>
+    <string name="settings_haptics_label">Haptic Feedback</string>
+    <string name="settings_haptics_desc">Tactile vibration on moves</string>
+    <string name="achievements_section_title">ACHIEVEMENTS</string>
+    <string name="achievements_section_subtitle">Player Milestones</string>
+    <string name="auth_continue_as_guest">Continue as Guest</string>
+    <string name="auth_guest_hint">Play offline with local saves • Sign in anytime for cloud sync</string>
+    <string name="guest_badge">GUEST</string>
+    <string name="guest_leaderboard_prompt">Sign in with Google to save scores to the cloud and compete on the live rankings!</string>
+    <string name="ad_watch_badge">WATCH AD</string>
+    <string name="ad_loading_badge">LOADING AD</string>
+    <string name="free_hammer_watch_ad_label">GET +1 FREE HAMMER</string>
+    <string name="settings_privacy_section_title">PRIVACY &amp; CONSENT</string>
+    <string name="settings_privacy_options_label">Privacy &amp; Ad Consent</string>
+    <string name="settings_privacy_options_desc">Manage personalized ad preferences</string>
+    <string name="settings_reminders_label">Daily Streak Reminders</string>
+    <string name="settings_reminders_desc">Get notified for Free Spin &amp; Daily Gift</string>
+    <string name="reminder_notification_title">🔥 Keep Your Streak Alive!</string>
+    <string name="reminder_notification_body">Your Free Lucky Spin, Daily Gift &amp; 8×8 Daily Puzzle are ready!</string>
+</resources>
