@@ -278,4 +278,34 @@ class SettingsDialogTest {
         composeTestRule.waitForIdle()
         assertTrue(shopOpened)
     }
+
+    @Test
+    fun `settings dialog opens and closes in-app privacy policy viewer`() {
+        composeTestRule.setContent {
+            SettingsDialog(
+                isMusicEnabled = true,
+                isSoundEnabled = true,
+                isHapticsEnabled = true,
+                onToggleMusic = {},
+                onToggleSound = {},
+                onToggleHaptics = {},
+                onDismiss = {}
+            )
+        }
+
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("settings_privacy_policy_button")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithTag("privacy_policy_dialog").assertIsDisplayed()
+        composeTestRule.onNodeWithText("PRIVACY POLICY").assertIsDisplayed()
+        composeTestRule.onNodeWithText("1. Overview").assertIsDisplayed()
+
+        composeTestRule.onNodeWithTag("privacy_policy_close_button").performClick()
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("privacy_policy_dialog").assertDoesNotExist()
+    }
 }

@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.MusicOff
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsOff
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Vibration
@@ -49,6 +50,10 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -95,6 +100,7 @@ fun SettingsDialog(
     onDismiss: () -> Unit
 ) {
     val unlockedCount = achievements.count { it.isUnlocked }
+    var showPrivacyPolicy by remember { mutableStateOf(false) }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -349,16 +355,74 @@ fun SettingsDialog(
                         }
                     }
 
-                    if (isPrivacyOptionsRequired) {
-                        Spacer(modifier = Modifier.height(14.dp))
+                    Spacer(modifier = Modifier.height(14.dp))
+                    Text(
+                        text = stringResource(R.string.settings_privacy_section_title),
+                        fontSize = 10.sp,
+                        color = Color(0xFF8E9BB0),
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.sp
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    // Always-accessible in-app Privacy Policy row
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 54.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(Color(0xFF0F111E))
+                            .border(1.dp, BoardBorder, RoundedCornerShape(16.dp))
+                            .clickable(role = Role.Button) { showPrivacyPolicy = true }
+                            .padding(horizontal = 12.dp, vertical = 8.dp)
+                            .testTag("settings_privacy_policy_button"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(
+                            modifier = Modifier.weight(1f),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(38.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFF00BFA5).copy(alpha = 0.16f))
+                                    .border(1.dp, Color(0xFF00BFA5).copy(alpha = 0.6f), CircleShape),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Policy,
+                                    contentDescription = null,
+                                    tint = Color(0xFF00E5FF),
+                                    modifier = Modifier.size(19.dp)
+                                )
+                            }
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = stringResource(R.string.settings_privacy_policy_label),
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White
+                                )
+                                Text(
+                                    text = stringResource(R.string.settings_privacy_policy_desc),
+                                    fontSize = 11.sp,
+                                    color = Color(0xFF8E9BB0)
+                                )
+                            }
+                        }
                         Text(
-                            text = stringResource(R.string.settings_privacy_section_title),
+                            text = stringResource(R.string.settings_privacy_policy_action),
                             fontSize = 10.sp,
-                            color = Color(0xFF8E9BB0),
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.sp
+                            fontWeight = FontWeight.Black,
+                            color = Color(0xFF00E5FF)
                         )
-                        Spacer(modifier = Modifier.height(6.dp))
+                    }
+
+                    if (isPrivacyOptionsRequired) {
+                        Spacer(modifier = Modifier.height(8.dp))
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -543,6 +607,10 @@ fun SettingsDialog(
                 }
             }
         }
+    }
+
+    if (showPrivacyPolicy) {
+        PrivacyPolicyDialog(onDismiss = { showPrivacyPolicy = false })
     }
 }
 
